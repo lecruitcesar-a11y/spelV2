@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply text-slate-900 bg-slate-50;
+}
+
+/* Custom shadow utilities that Tailwind doesn't generate */
+@layer utilities {
+  .shadow-card        { box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04); }
+  .shadow-card-hover  { box-shadow: 0 4px 16px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06); }
+  .shadow-modal       { box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+  .shadow-button      { box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+}
+
+/* Smooth scrollbar hiding */
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid #1a9e6e;
+  outline-offset: 2px;
+}
+
+/* Textarea auto-resize helper */
+textarea { field-sizing: content; min-height: 2.5rem; }
+
+/* Demo badge pulse */
+@keyframes ping-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+.ping-soft { animation: ping-soft 2s ease-in-out infinite; }
